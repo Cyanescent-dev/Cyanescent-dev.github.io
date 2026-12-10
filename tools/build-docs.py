@@ -29,10 +29,14 @@ PAGES = [
 
 # Site-only notes shown above a document (never inside the approved text).
 PREFACE = {
+    "quick-start.html": (
+        '<p class="doc-meta">Archived v1.0.0 guide. Its preset counts and build details '
+        'do not describe v1.2. See <a href="../support.html">current support</a>.</p>'
+    ),
     "hd-worlds.html": (
-        '<p class="doc-meta">Download the six optional HD World installers from the '
-        '<a href="https://132.145.31.40.sslip.io/downloads/cyanescent/hd-worlds.html" rel="noopener">'
-        'HD Worlds download page</a>. They are free for Pro Video owners.</p>'
+        '<p class="doc-meta">For existing Pro Video owners. For help accessing '
+        'your purchase or its optional HD Worlds, see '
+        '<a href="../support.html#purchases">purchase support</a>.</p>'
     ),
 }
 

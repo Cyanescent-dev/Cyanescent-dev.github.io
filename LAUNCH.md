@@ -1,49 +1,30 @@
-# Cyanescent website — launch state and maintenance
+# Website v1.2 relaunch preparation
 
-**State (27 Oct 2026): full V1 commercial launch.** Free download hosted here;
-Pro and Pro Video sold through live Lemon Squeezy hosted checkouts; HD Worlds
-are free downloads on the separate HD hosting server.
+**Non-production only; not deployable yet.** This branch is based on the website at `6114924` (including the previous V1 launch runbook). No live setting, page, checkout, licence, artifact or price was changed.
 
-## Release facts shown on the site (build/V1.0 Notarised/RELEASE_MANIFEST.md)
+## Current production and preview
 
-| Edition | File | Bytes | SHA-256 | Delivery |
-|---|---|---:|---|---|
-| Free | `Cyanescent-Player-free-1.0.0-build-2-d10b51c-macOS-universal-FINAL.zip` | 7,739,869 | `5802855cd26564598fccecd40ba6baf24c9766ac6c12eab9bcd2253caa954664` | GitHub Release `cyanescent-player-free-v1.0.0` (legacy copy kept in `downloads/`) |
-| Pro | `Cyanescent-Player-pro-1.0.0-build-2-d10b51c-macOS-universal-FINAL.zip` | 20,407,080 | `19346048d61960fc50f2518b6877d0abcaad3356daf5851a72e49767c426bf85` | Lemon Squeezy |
-| Pro Video | `Cyanescent-Player-pro-video-1.0.0-build-2-228e245-macOS-universal-FINAL.zip` | 1,974,722,085 | `4dee485499b3e53a5d1a211ffb5cc89b8658be00475bd8e10fb4a8b86c0e5568` | Lemon Squeezy |
-| HD Worlds (6 DMGs) | see the HD release manifest | 0.41–2.53 GB each | hosted SHA256SUMS.txt | https://132.145.31.40.sslip.io/downloads/cyanescent/hd-worlds.html |
+- The current public website still promotes Free v1.0.0 and has four buttons each for Pro ($5 introductory, $15 regular) and Pro Video ($30). On 10 December 2026 UK, both checkout URLs resolved to hosted carts, the legacy GitHub Free release asset and separate HD World index responded, and the public Lemon Squeezy store listed Pro Video. No payment was attempted, and Pro delivery contents and prior customer entitlements were not accessed.
+- This preview never links to a Player package or live checkout. The future commercial build can link only to the exact verified Free v1.2 GitHub asset and the approved existing Pro checkout. The historic Free v1.0 ZIP/checksum remain in place for old links, but are not offered as v1.2.
+- Pro Video is **Coming Soon** with no date, checkout or public installer link. Existing owners get purchase recovery and installation help. This does not disable saved checkout links or change the separate HD add-on host.
+- Prices, licence text, existing customer entitlements and paid/HD downloads were not changed. V1 images and Quick Start are marked as earlier material. Only add v1.2 screenshots or named preset examples from verified actual RC builds. Use mathematical inspiration, not claims of a proof.
 
-Checkouts (supplied by the store owner; never replace with test-mode links):
+## Release sequence (each live step needs Sam’s approval)
 
-- Pro ($5, regular $15): https://cyanescent.lemonsqueezy.com/checkout/buy/1d36466c-93bf-4019-ba51-ee53cd6b783d
-- Pro Video ($30): https://cyanescent.lemonsqueezy.com/checkout/buy/e1ccdd99-cb67-4d79-9869-3b983bb1122e
+1. Obtain the final Free and Pro ZIPs from the **same verified develop/v1.2 commit**. Record exact versions/builds, catalogues, sizes, checksums, minimum macOS and architectures. Verify Developer ID signatures, notarisation, Gatekeeper, advertised features and applicable packaged documentation. Update any online legal/notices/Quick Start material from the approved package if different; do not pass the V1 archive off as v1.2.
+2. Withdraw only new Pro Video purchases. [Lemon Squeezy documents](https://docs.lemonsqueezy.com/help/products/variants) that turning off purchasable variants blocks new checkout while preserving past owners’ access. Disable, do not delete, the applicable variant(s); hide the storefront listing as well if needed. Hiding a listing alone is not a purchase block. With approval, verify in a clean browser that any saved Pro Video checkout and storefront path cannot be used to buy. Separately verify an authorised prior receipt or My Orders still provides the intended file, without accessing another customer’s order or making an unauthorised purchase. If the single-variant setup cannot be disabled safely or owner access cannot be demonstrated, stop.
+3. With approval, publish the exact Free ZIP on the official GitHub Release and verify the served checksum. Separately approve updating the Pro checkout’s file delivery and verifying an authorised receipt yields the exact v1.2 ZIP. Keep the $5 introductory/$15 regular price. Preserve any prior package or provide approved legacy access; [deleting files can remove existing buyers’ downloads](https://docs.lemonsqueezy.com/help/online-store/my-orders). Do not spend money without explicit approval.
+4. Fill the manifest only from this evidence, generate and check the commercial site locally, then obtain approval to deploy. After deployment, verify both intended routes, Pro Video withdrawal and the existing-owner path before separately approving publication of the artwork.
 
-Paid ZIPs and HD World DMGs are never committed here; `tools/check-site.py`
-fails if one appears, and only these two exact checkout URLs are allowed.
+The HD add-on site is not the Pro Video application. If access to those separate hosted files needs restricting, arrange and verify an owner-only route first; don't break existing downloads to hide a storefront link.
 
-## Checks and deploy
+## Local checks
 
-```bash
-python3 tools/check-site.py --stage commercial          # deploy gate (0 errors)
-git switch main && git merge --ff-only v1-launch && git push origin main
+```sh
+python3 tools/test_release_v12.py
+python3 tools/check-site.py                         # preview: two expected pending warnings
+python3 tools/release_v12.py --commercial --write  # refuses incomplete or invalid evidence
+python3 tools/check-site.py --stage commercial     # rejects stale links and any Pro Video checkout
 ```
 
-GitHub Pages builds `main` from the repository root (legacy build). After a
-supervised purchase of each paid edition, record it:
-
-```bash
-python3 tools/check-site.py --stage commercial \
-  --purchase-verified <sha256 of the Pro ZIP from the purchase> \
-  --purchase-verified-pro-video <sha256 of the Pro Video ZIP from the purchase>
-```
-
-## Changing a price or checkout
-
-Edit the `CHECKOUT` URLs in `tools/check-site.py` and the matching `href`s in
-`index.html` together (buttons carry `data-checkout="pro"` or `"pro-video"`).
-
-## Rebuilding pages and images
-
-- Documentation: `python3 tools/build-docs.py` (renders `docs/_source/*.md`,
-  which must match `docs/_source/SHA256SUMS.txt`).
-- Images: `tools/prepare-image.sh <screenshot.png> <name> [top-crop-px]`.
+In `tools/release-v12.json`, each edition requires `version` (1.2.x), `build`, `filename`, `bytes`, `sha256`, `preset_count`, full `source_commit` (40-char hash), `macos_minimum`, `architectures` (e.g. `["arm64","x86_64"]` only if verified) and `developer_id_notarized_gatekeeper_verified`. Free also requires official GitHub asset `url` and `published_download_sha256`; Pro requires approved `checkout_url` and `fulfilled_download_sha256`. Both observed checksums must match the corresponding release package. Set top-level verification flags only with independent evidence; store no receipts, signed order URLs or customer details in Git.

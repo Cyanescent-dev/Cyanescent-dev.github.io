@@ -1877,3 +1877,8 @@ code {
     transform: none;
   }
 }
+
+/* Long release filenames should wrap at narrow card widths. */
+.release-filename {
+  overflow-wrap: anywhere;
+}

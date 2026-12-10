@@ -1,20 +1,11 @@
 #!/usr/bin/env python3
-"""Pre-publication checks for the Cyanescent website.
+"""Check the isolated Cyanescent website v1.2 preview or commercial release.
 
-  python3 tools/check-site.py                         # preview: pending items are warnings
-  python3 tools/check-site.py --stage commercial      # deploy gate for the live store
-  python3 tools/check-site.py --stage commercial \
-      --purchase-verified <sha256 of Pro ZIP from a real purchase> \
-      --purchase-verified-pro-video <sha256 of Pro Video ZIP from a real purchase>
-                                                      # records end-to-end purchase verification
-  (--launch is an alias for --stage commercial)
+  python3 tools/check-site.py
+  python3 tools/check-site.py --stage commercial
 
-Checks every local page for broken internal links, anchors and images,
-oversized media, retired 0.9 download links, checkout links (only the two
-approved live Lemon Squeezy URLs, on the matching product's buttons),
-misleading activation/licensing wording, the published edition facts, the
-hosted Free ZIP's checksum, that no paid or unreleased archive is in the
-site, and that Psy-Roller is unchanged from main.
+Public URLs are not contacted. The commercial gate validates the evidence
+recorded in tools/release-v12.json against the exact static page output.
 """
 
 import re
@@ -23,6 +14,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urldefrag, urlparse
+
+from release_v12 import PRO_CHECKOUT, PUBLIC_HD_INSTALLERS, WITHDRAWN_CHECKOUT, read_manifest, render, validate
 
 ROOT = Path(__file__).resolve().parent.parent
 def _arg(name):
@@ -36,15 +29,6 @@ if STAGE not in ("preview", "commercial"):
     sys.exit(f"unknown stage {STAGE!r}")
 LAUNCH = STAGE != "preview"
 
-# Final V1 release (build/V1.0 Notarised/RELEASE_MANIFEST.md).
-PRO_SHA256 = "19346048d61960fc50f2518b6877d0abcaad3356daf5851a72e49767c426bf85"
-PRO_VIDEO_SHA256 = "4dee485499b3e53a5d1a211ffb5cc89b8658be00475bd8e10fb4a8b86c0e5568"
-# Live Lemon Squeezy hosted checkouts supplied by the store owner.
-CHECKOUT = {
-    "pro": "https://cyanescent.lemonsqueezy.com/checkout/buy/1d36466c-93bf-4019-ba51-ee53cd6b783d",
-    "pro-video": "https://cyanescent.lemonsqueezy.com/checkout/buy/e1ccdd99-cb67-4d79-9869-3b983bb1122e",
-}
-HD_WORLDS_PAGE = "https://132.145.31.40.sslip.io/downloads/cyanescent/hd-worlds.html"
 PAGES = sorted(
     p for p in ROOT.rglob("*.html")
     if not {".git", "_source", "_launch"} & set(p.parts)
@@ -134,14 +118,19 @@ for path in PAGES:
             if re.search(pattern, href):
                 errors.append(f"{path.relative_to(ROOT)}: retired or development link {href}")
 
-# 3. Paid editions are never linked as files: only via the approved checkout or HD Worlds page
+# 3. No public Pro Video purchase/installer routes, including historical URLs.
 for path, p in parsed.items():
-    for href, stack in p.links:
-        if re.search(r"(pro|pro-video|hd-world).*\.(zip|dmg|pkg)$", href, re.I):
-            errors.append(f"{path.relative_to(ROOT)}: direct link to a paid or HD World archive {href}")
-        if any(s in ("pro-video", "ed-video", "buy-pro-video") for s in stack) and href.startswith("http"):
-            if href not in (CHECKOUT["pro-video"], HD_WORLDS_PAGE):
-                errors.append(f"{path.relative_to(ROOT)}: unexpected outbound link in Pro Video content {href}")
+    raw = path.read_text(encoding="utf-8")
+    rel = path.relative_to(ROOT)
+    if WITHDRAWN_CHECKOUT in raw or PUBLIC_HD_INSTALLERS in raw:
+        errors.append(f"{rel}: withdrawn product purchase or public installer route")
+    for href, _ in p.links:
+        if re.search(r"(cyanescent.player.pro|pro-video|hd-world).*\\.(zip|dmg|pkg)(?:$|[?#])", href, re.I):
+            errors.append(f"{rel}: direct link to a paid or HD World archive {href}")
+        if urlparse(href).hostname == "cyanescent.lemonsqueezy.com" and href != PRO_CHECKOUT:
+            errors.append(f"{rel}: unapproved hosted store or checkout link {href}")
+        if re.search(r"cyanescent.player.free.*(?:v1\\.0|1\\.0\\.0)", href, re.I):
+            errors.append(f"{rel}: obsolete Free v1.0 package offered publicly")
 
 # 4. Misleading licensing language (approved EULA wording is exempt)
 MISLEADING = [
@@ -157,24 +146,30 @@ for path in PAGES:
         if re.search(pattern, text, re.I):
             errors.append(f"{path.relative_to(ROOT)}: wording matches /{pattern}/")
 
-# 5. Edition facts on the landing page
-index = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (ROOT / "index.html").read_text(encoding="utf-8")))
+# 5. Landing facts and generated-release integrity.
+raw_index = (ROOT / "index.html").read_text(encoding="utf-8")
+index = re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", raw_index))
 FACTS = [
-    "18 curated", "75 music-responsive presets", "77 core music-responsive presets", "Up to 83 presets",
-    "$5", "$15", "$30", "up to 1080p", "up to 4K", "macOS 12 or later", "macOS 14.2",
-    FREE_SHA256, "7,739,869 bytes", "Buy once.", "Create forever.",
-    PRO_SHA256, "20,407,080 bytes", PRO_VIDEO_SHA256, "1,974,722,085 bytes",
-    "Launch price $5 — regular price $15", "Lemon Squeezy", "Get Pro Video — $30",
-    "Adaptive Synesthesia Engine", "Alien Visits", "HD Worlds download page",
-    "Milkrunner", "Psy-Roller",
+    "Cyanescent Player Free v1.2", "Cyanescent Player Pro v1.2", "Coming Soon",
+    "$5", "$15", "$0", "up to 1080p", "up to 4K",
+    "Buy once.", "Create forever.", "Lemon Squeezy", "Adaptive Synesthesia Engine",
+    "inspired by mathematics", "Milkrunner", "Psy-Roller",
 ]
 for fact in FACTS:
     if fact.lower() not in index.lower():
         errors.append(f"index.html: expected fact missing: {fact!r}")
-for wrong in ("Pro Video — $5", "Fungal Edition download", "Coming soon", "not yet available",
-              "when released", "will follow Free and Pro", "next edition", "4K transition", "4K video transition"):
+for wrong in ("Pro Video — $", "1.0.0 (build 2)",
+              "77 core", "up to 83", "4K transition", "disprove", "proof of the Poincaré"):
     if wrong.lower() in index.lower():
-        errors.append(f"index.html: unexpected text {wrong!r}")
+        errors.append(f"index.html: stale or unsupported marketing text {wrong!r}")
+manifest_ready = False
+try:
+    manifest = read_manifest()
+    manifest_ready = not validate(manifest)
+    if raw_index != render(raw_index, manifest, LAUNCH):
+        errors.append("index.html: release sections are stale; regenerate with tools/release_v12.py --write for this stage")
+except (OSError, ValueError) as exc:
+    errors.append(f"release gate: {exc}")
 
 # 5b. Rejected or obsolete imagery must not return, and companion downloads must stay
 raw_index = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -186,7 +181,6 @@ for required in (
     "https://github.com/Cyanescent-dev/milkrunner/releases/download/milk-runner-visuals/Milk.Runner.Visualizer.zip",
     "https://github.com/Cyanescent-dev/Cyanescent-dev.github.io/releases/download/psy-roller-v1.0.1/Psy-Roller-1.0.1-VST3.zip",
     'href="psy-roller/"',
-    "https://github.com/Cyanescent-dev/Cyanescent-dev.github.io/releases/download/cyanescent-player-free-v1.0.0/Cyanescent-Player-free-1.0.0-build-2-d10b51c-macOS-universal-FINAL.zip",
 ):
     if required not in raw_index:
         errors.append(f"index.html: companion product link missing: {required}")
@@ -207,35 +201,23 @@ for f in ROOT.rglob("*"):
     if f.stat().st_size > 100_000_000:
         errors.append(f"{f.relative_to(ROOT)} exceeds GitHub's 100 MB file limit")
 
-# 5d. Checkout links: only the two approved live hosted checkouts, on matching buttons
-for path in PAGES:
-    raw = path.read_text(encoding="utf-8")
-    for tag in re.findall(r"<a\b[^>]*>", raw):
-        href = re.search(r'href="([^"]+)"', tag)
-        kind = re.search(r'data-checkout="([^"]+)"', tag)
-        if kind and kind.group(1) == "test":
-            errors.append(f"{path.relative_to(ROOT)}: TEST checkout link; never deploy it")
-        if href and "lemonsqueezy.com" in href.group(1):
-            if href.group(1) not in CHECKOUT.values():
-                errors.append(f"{path.relative_to(ROOT)}: unapproved checkout URL {href.group(1)}")
-            elif not kind or CHECKOUT.get(kind.group(1)) != href.group(1):
-                errors.append(f"{path.relative_to(ROOT)}: checkout URL on a button for the wrong product: {tag[:90]}")
-        if kind and kind.group(1) in CHECKOUT and (not href or href.group(1) != CHECKOUT[kind.group(1)]):
-            errors.append(f"{path.relative_to(ROOT)}: {kind.group(1)} button without its live checkout URL")
-for label, kind in (("Get Pro — $5", "pro"), ("Get Pro Video — $30", "pro-video")):
-    for m in re.finditer(r"<a\b([^>]*)>([^<]*)</a>", raw_index):
-        if m.group(2).strip() == label and f'href="{CHECKOUT[kind]}"' not in m.group(1):
-            errors.append(f"index.html: '{label}' button is not linked to its live checkout")
-    if raw_index.count(f'href="{CHECKOUT[kind]}"') == 0:
-        errors.append(f"index.html: no {kind} checkout link")
-if STAGE == "commercial":
-    for flag, kind, sha in (("--purchase-verified", "Pro", PRO_SHA256),
-                            ("--purchase-verified-pro-video", "Pro Video", PRO_VIDEO_SHA256)):
-        given = _arg(flag)
-        if given is None:
-            warnings.append(f"commercial: {kind} end-to-end purchase not yet verified ({flag} <sha256>)")
-        elif given != sha:
-            errors.append(f"commercial: {flag} does not match the released {kind} SHA-256")
+# 5d. Only those exact v1.2 endpoints are allowed in the commercial page.
+payment_links, free_links = [], []
+for path, p in parsed.items():
+    for href, stack in p.links:
+        if href == PRO_CHECKOUT:
+            payment_links.append((path, href, stack))
+        if "github.com" in href and "cyanescent-player-free" in href.lower():
+            free_links.append((path, href, stack))
+if LAUNCH and manifest_ready:
+    home = ROOT / "index.html"
+    expected = [(home, PRO_CHECKOUT, ["download", "buy-pro"])]
+    if payment_links != expected or 'data-checkout="pro"' not in raw_index:
+        errors.append("index.html: expected one approved live Pro checkout on its download card")
+    if free_links != [(home, manifest["free"]["url"], ["download", ""])]:
+        errors.append("index.html: expected one direct link to the verified v1.2 Free asset")
+elif payment_links or free_links:
+    errors.append("Preview or incomplete release contains enabled Player commerce links")
 
 # 6. Launch-pending controls
 for path, p in parsed.items():
