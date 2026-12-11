@@ -21,7 +21,8 @@ OUT = ROOT / "docs"
 
 PAGES = [
     # (output file, nav label, page title, [source files])
-    ("quick-start.html", "Quick Start", "Quick Start", ["quick-start.md"]),
+    ("quick-start-v12.html", "v1.2 Quick Start", "Quick Start", ["quick-start-v12.md"]),
+    ("quick-start.html", "v1.0 Quick Start (archive)", "Quick Start", ["quick-start.md"]),
     ("licence.html", "Licence (EULA)", "End-user licence agreement", ["EULA.md"]),
     ("third-party-notices.html", "Third-party notices", "Third-party notices", ["third-party-notices.md"]),
     ("hd-worlds.html", "HD World installation", "HD World installation", ["optional-hd-worlds.md"]),
@@ -229,6 +230,8 @@ def main():
         body = "\n".join(render((SOURCE / s).read_text(encoding="utf-8")) for s in sources)
         body = PREFACE.get(file, "") + body
         page = TEMPLATE.format(title=html.escape(title), file=file, docnav=docnav, body=body)
+        if file == "quick-start-v12.html":
+            page = page.replace(" · This page reproduces the document supplied with the release downloads.", " · Free and Pro installation and setup.").replace("Cyanescent Player 1.0.0", "Cyanescent Player 1.2.0")
         (OUT / file).write_text(page, encoding="utf-8")
         print(f"wrote docs/{file}")
 

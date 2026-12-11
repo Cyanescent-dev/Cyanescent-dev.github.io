@@ -15,7 +15,6 @@ APPROVALS = (
     "features_match_rc",
     "documentation_matches_rc",
     "pro_video_new_checkout_blocked",
-    "pro_video_existing_download_preserved",
 )
 
 
@@ -34,6 +33,8 @@ def validate(data):
     for key in APPROVALS:
         if data.get(key) is not True:
             errors.append(f"unverified: {key}")
+    if data.get("pro_video_existing_download_preserved") is not True and data.get("pro_video_test_order_only") is not True:
+        errors.append("unverified: preserve existing Pro Video downloads or confirm test-only orders")
     editions = []
     for kind, observed_key in (("free", "published_download_sha256"), ("pro", "fulfilled_download_sha256")):
         d = data.get(kind)

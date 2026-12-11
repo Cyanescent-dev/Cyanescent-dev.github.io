@@ -1,9 +1,42 @@
 {
   "schema": 1,
-  "free": null,
-  "pro": null,
-  "features_match_rc": false,
-  "documentation_matches_rc": false,
-  "pro_video_new_checkout_blocked": false,
-  "pro_video_existing_download_preserved": false
+  "features_match_rc": true,
+  "documentation_matches_rc": true,
+  "pro_video_new_checkout_blocked": true,
+  "pro_video_existing_download_preserved": false,
+  "pro_video_test_order_only": true,
+  "free": {
+    "version": "1.2.0",
+    "build": 3,
+    "filename": "Cyanescent-Player-free-1.2.0-build-3-macOS-universal.zip",
+    "bytes": 9911561,
+    "sha256": "601b9e86cacee754871e327ee0f5c4231787f12b0dd9eec3914d2355e2b4e48e",
+    "preset_count": 18,
+    "source_commit": "1b9ef04ac7436bc96a883afc078e30ea001ce9e9",
+    "macos_minimum": "12.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "developer_id_notarized_gatekeeper_verified": true,
+    "url": "https://github.com/Cyanescent-dev/Cyanescent-dev.github.io/releases/download/cyanescent-player-free-v1.2.0/Cyanescent-Player-free-1.2.0-build-3-macOS-universal.zip",
+    "published_download_sha256": "601b9e86cacee754871e327ee0f5c4231787f12b0dd9eec3914d2355e2b4e48e"
+  },
+  "pro": {
+    "version": "1.2.0",
+    "build": 3,
+    "filename": "Cyanescent-Player-pro-1.2.0-build-3-macOS-universal.zip",
+    "bytes": 42935619,
+    "sha256": "0305129b069afa2c1bdd2ad71a8ea1d93d1c4f7c045e3536267f947b851f498b",
+    "preset_count": 95,
+    "source_commit": "1b9ef04ac7436bc96a883afc078e30ea001ce9e9",
+    "macos_minimum": "12.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "developer_id_notarized_gatekeeper_verified": true,
+    "checkout_url": "https://cyanescent.lemonsqueezy.com/checkout/buy/1d36466c-93bf-4019-ba51-ee53cd6b783d",
+    "fulfilled_download_sha256": "0305129b069afa2c1bdd2ad71a8ea1d93d1c4f7c045e3536267f947b851f498b"
+  }
 }

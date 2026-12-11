@@ -2,3 +2,4 @@
 18f5d40bb4dc0d086527ae1dd383fc3750196f0a6c58c0c72f1b7acf96779104  docs/_source/optional-hd-worlds.md
 9ce0ed185f00ec17db4f4a1a6ded5be0a608048704c89ad4b2d221ccf4d81dd6  docs/_source/quick-start.md
 c08fb1b62ce4adbc4698090bf0b9a98d1a77fbab8529842cfd78c7ce33ceef44  docs/_source/third-party-notices.md
+9a6aa55ff1e459787c8cf7905cd673a386b511b840b47ad59c48ddc3bad47ed7  quick-start-v12.md

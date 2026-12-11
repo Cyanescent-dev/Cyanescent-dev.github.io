@@ -8,6 +8,7 @@ from release_v12 import FREE_RELEASE_BASE, PRO_CHECKOUT, WITHDRAWN_CHECKOUT, ROO
 def synthetic():
     # Deliberately fictitious artifact metadata for tests only; never write to the live manifest.
     data = copy.deepcopy(read_manifest())
+    data["pro_video_test_order_only"] = False
     for key in ("features_match_rc", "documentation_matches_rc", "pro_video_new_checkout_blocked", "pro_video_existing_download_preserved"):
         data[key] = True
     for kind, count, key, mark in (("free", 18, "published_download_sha256", "a"),
@@ -63,6 +64,15 @@ class ReleaseTests(unittest.TestCase):
                 (data[section] if section else data)[key] = value
                 with self.assertRaises(ValueError):
                     render(self.page, data, True)
+
+    def test_confirmed_test_order_only_can_clear_preservation_gate(self):
+        data = synthetic()
+        data["pro_video_existing_download_preserved"] = False
+        data["pro_video_test_order_only"] = True
+        self.assertEqual(validate(data), [])
+        data["pro_video_new_checkout_blocked"] = False
+        with self.assertRaises(ValueError):
+            render(self.page, data, True)
 
     def test_missing_slot_is_blocked(self):
         with self.assertRaises(ValueError):

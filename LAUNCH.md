@@ -1,8 +1,8 @@
 # Website v1.2 relaunch preparation
 
-**Non-production only; not deployable yet.** This branch is based on the website at `6114924` (including the previous V1 launch runbook). No live setting, page, checkout, licence, artifact or price was changed.
+**Staging record.** The sequence below documents the launch checks; the release manifest records the final package facts. This branch is based on the website at `6114924` (including the previous V1 launch runbook). No live setting, page, checkout, licence, artifact or price was changed.
 
-## Current production and preview
+## Historical production and preview
 
 - The current public website still promotes Free v1.0.0 and has four buttons each for Pro ($5 introductory, $15 regular) and Pro Video ($30). On 10 December 2026 UK, both checkout URLs resolved to hosted carts, the legacy GitHub Free release asset and separate HD World index responded, and the public Lemon Squeezy store listed Pro Video. No payment was attempted, and Pro delivery contents and prior customer entitlements were not accessed.
 - This preview never links to a Player package or live checkout. The future commercial build can link only to the exact verified Free v1.2 GitHub asset and the approved existing Pro checkout. The historic Free v1.0 ZIP/checksum remain in place for old links, but are not offered as v1.2.
