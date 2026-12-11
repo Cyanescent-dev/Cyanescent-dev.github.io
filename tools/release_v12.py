@@ -136,7 +136,7 @@ def fragments(data, commercial):
         "free_table": f'{free["preset_count"]:,} curated',
         "pro_table": f'{pro["preset_count"]:,}',
         "free_panel": package_details(free) + f'<a class="btn btn-primary" id="free-download" href="{escape(free["url"], quote=True)}" download type="application/zip">Download Free for macOS</a>',
-        "pro_panel": package_details(pro) + f'<a class="btn btn-pro" id="pro-checkout" href="{PRO_CHECKOUT}" data-checkout="pro">Get Pro — $5</a><p class="fine">Download Pro from Lemon Squeezy after purchase. Your receipt includes the link.</p>',
+        "pro_panel": package_details(pro) + f'<a class="btn btn-pro" id="pro-checkout" href="{PRO_CHECKOUT}" data-checkout="pro">Get Pro — $15</a><p class="fine">Download Pro from Lemon Squeezy after purchase. Your receipt includes the link.</p>',
         "mac_requirements": f"Free: {requirements(free)}. Pro: {requirements(pro)}.",
         "free_availability": "Available as v1.2",
         "pro_availability": "Available as v1.2",

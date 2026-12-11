@@ -151,14 +151,14 @@ raw_index = (ROOT / "index.html").read_text(encoding="utf-8")
 index = re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", raw_index))
 FACTS = [
     "Cyanescent Player Free v1.2", "Cyanescent Player Pro v1.2", "Coming Soon",
-    "$5", "$15", "$0", "up to 1080p", "up to 4K",
+    "$15", "$30", "$0", "up to 1080p", "up to 4K",
     "Buy once.", "Create forever.", "Lemon Squeezy", "Adaptive Synesthesia Engine",
     "inspired by mathematics", "Milkrunner", "Psy-Roller",
 ]
 for fact in FACTS:
     if fact.lower() not in index.lower():
         errors.append(f"index.html: expected fact missing: {fact!r}")
-for wrong in ("Pro Video — $", "1.0.0 (build 2)",
+for wrong in ("Pro Video — $", "Launch price $5", "Pro — $5", "1.0.0 (build 2)",
               "77 core", "up to 83", "4K transition", "disprove", "proof of the Poincaré"):
     if wrong.lower() in index.lower():
         errors.append(f"index.html: stale or unsupported marketing text {wrong!r}")
