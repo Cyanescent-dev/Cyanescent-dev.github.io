@@ -8,6 +8,16 @@
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Keep the soundtracks from playing over one another.
+  var demos = document.querySelectorAll('.demo-player video');
+  demos.forEach(function (video) {
+    video.addEventListener('play', function () {
+      demos.forEach(function (other) {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
+  });
+
   /* ─── Mobile navigation ─── */
 
   var toggle = document.querySelector('.nav-toggle');

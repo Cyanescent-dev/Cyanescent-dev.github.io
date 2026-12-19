@@ -79,7 +79,7 @@
             <a href="#buy-pro" class="btn btn-pro">Explore Pro — $15</a>
             <a href="#demo" class="btn btn-ghost">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-              Watch the demo
+              Watch the showcase
             </a>
           </div>
           <ul class="hero-meta">
@@ -102,24 +102,27 @@
     <section id="demo" class="section demo" aria-labelledby="demo-title">
       <div class="wrap">
         <div class="center">
-          <p class="eyebrow reveal">Made in Cyanescent Player Pro</p>
+          <p class="eyebrow reveal">Cyanescent Player showcase</p>
           <h2 id="demo-title" class="section-title demo-title reveal">Your music. Your visuals. <span class="spectrum-text">Your journey.</span></h2>
-          <p class="section-lede reveal">Create spectacular, music-responsive visual journeys with Cyanescent Player. Choose your visuals, fine-tune transitions to musical moments, and export the finished video from an intuitive timeline.</p>
+          <p class="section-lede reveal">Watch the visuals change as the bass drops. Pair a playlist with your favourite presets, fill a screen at a party or turn a track into a music video.</p>
         </div>
 
         <figure class="demo-player reveal">
           <div class="demo-frame">
-            <video controls playsinline preload="none" poster="assets/video/cyanescent-pro-demo-poster.jpg" width="1280" height="720" aria-describedby="demo-note">
-              <source src="assets/video/cyanescent-pro-demo-720p.mp4" type="video/mp4">
-              <p>Your browser can’t play this video. <a href="assets/video/cyanescent-pro-demo-720p.mp4">Download the demo (MP4)</a>.</p>
+            <video controls playsinline preload="none" poster="assets/video/cyanescent-showcase.jpg" width="1920" height="1080" aria-label="Cyanescent Player showcase" aria-describedby="demo-note">
+              <source src="assets/video/cyanescent-showcase-720p.mp4" media="(max-width: 860px)" type="video/mp4">
+              <source src="assets/video/cyanescent-showcase-1080p.mp4" type="video/mp4">
+              <p><a href="assets/video/cyanescent-showcase-1080p.mp4">Download the Cyanescent Player showcase (MP4)</a>.</p>
             </video>
           </div>
           <figcaption id="demo-note" class="demo-note">
-            <span class="chip chip--pro">Pro</span>
-            <span>Made entirely in Cyanescent Player Pro’s Export Studio using Custom Timeline mode: real-time presets, rendered transitions and drop markers. The sequence took about five minutes to assemble. It doesn’t use Pro Video features or HD Worlds.</span>
-            <span class="demo-meta">4:14 · exported at 1080p, shown at 720p</span>
+            <span>1:00 · Music from <cite>Valley of the Copper Sun</cite></span>
           </figcaption>
         </figure>
+        <div class="demo-links">
+          <a href="#more-presets">See more presets</a>
+          <a href="#export-studio">Watch the Export Studio demo</a>
+        </div>
       </div>
     </section>
 
@@ -298,6 +301,28 @@
       </dialog>
     </section>
 
+    <section id="more-presets" class="section section--tight demo" aria-labelledby="more-presets-title">
+      <div class="wrap">
+        <div class="center">
+          <h2 id="more-presets-title" class="section-title demo-title reveal">See more Cyanescent <span class="spectrum-text">Visual Presets</span></h2>
+        </div>
+
+        <figure class="demo-player reveal">
+          <div class="demo-frame">
+            <video aria-label="Cyanescent Player Pro visual presets" controls playsinline preload="none" poster="assets/video/cyanescent-pro-demo-poster.jpg" width="1280" height="720" aria-describedby="presets-note">
+              <source src="assets/video/cyanescent-pro-demo-720p.mp4" type="video/mp4">
+              <p>Your browser can’t play this video. <a href="assets/video/cyanescent-pro-demo-720p.mp4">Download the demo (MP4)</a>.</p>
+            </video>
+          </div>
+          <figcaption id="presets-note" class="demo-note">
+            <span class="chip chip--pro">Pro</span>
+            <span>Made entirely in Cyanescent Player Pro’s Export Studio using Custom Timeline mode: real-time presets, rendered transitions and drop markers. The sequence took about five minutes to assemble. It doesn’t use Pro Video features or HD Worlds.</span>
+            <span class="demo-meta">4:14 · exported at 1080p, shown at 720p</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ═══ CREATE MUSIC VIDEOS ═══ -->
     <section id="create" class="section create" aria-labelledby="create-title">
       <div class="wrap">
@@ -306,6 +331,19 @@
           <h2 id="create-title" class="section-title create-title reveal">Your music deserves a <span class="spectrum-text">visual world.</span></h2>
           <p class="section-lede reveal">Turn your music into a stunning, music-responsive video. Cyanescent Player follows the rhythm, energy and structure of your track, bringing it to life with evolving psychedelic visuals. No editing or animation skills needed.</p>
         </div>
+
+        <figure class="demo-player reveal" id="export-studio">
+          <div class="demo-frame">
+            <video controls playsinline preload="none" poster="assets/video/export-studio.jpg" width="1920" height="1080" aria-label="Export Studio walkthrough" aria-describedby="studio-note">
+              <source src="assets/video/export-studio-1080p.mp4" type="video/mp4">
+              <p><a href="assets/video/export-studio-1080p.mp4">Download the Export Studio demo (MP4)</a>.</p>
+            </video>
+          </div>
+          <figcaption id="studio-note" class="demo-note">
+            <span><strong>Export Studio</strong> · 1:12</span>
+            <span>See Automatic create a clip, then use Custom Timeline to mark a drop, preview it and set a transition.</span>
+          </figcaption>
+        </figure>
 
         <ol class="journey reveal" aria-label="How to make a music video">
           <li><span class="journey-num" aria-hidden="true">1</span><strong>Add your track</strong><span>Load any song from your library and choose Export Music Video.</span></li>

@@ -685,6 +685,16 @@ code {
   text-align: center;
 }
 
+.demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-underline-offset: 0.25em;
+}
+
 .demo-meta {
   width: 100%;
   font-size: 0.82rem;
